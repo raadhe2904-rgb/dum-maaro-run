@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+  <title>Dum Maaro Run</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <meta name="description" content="An endless runner by RAADHÈ Studio. Play in your browser, no download. Laptop or PC with a keyboard.">
+  <meta property="og:title" content="Dum Maaro Run">
+  <meta property="og:description" content="Play in your browser, no download. Best on a laptop or PC with a keyboard.">
+  <meta property="og:image" content="https://raadhe2904-rgb.github.io/dum-maaro-run/preview.jpg">
+  <meta property="og:url" content="https://raadhe2904-rgb.github.io/dum-maaro-run/">
+  <meta property="og:type" content="website">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0810; overflow: hidden; }
+    #unity-canvas { width: 100vw; height: 100vh; display: block; background: #0b0810; outline: none; }
+    #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+              gap: 20px; color: #e8c78f; font-family: Georgia, "Times New Roman", serif; letter-spacing: .45em; background: #0b0810; }
+    #title { font-size: 22px; }
+    #bar { width: min(320px, 60vw); height: 2px; background: rgba(232, 199, 143, .18); }
+    #fill { height: 100%; width: 0; background: #e8c78f; transition: width .25s; }
+    #studio { font-size: 11px; opacity: .55; }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loader">
+    <div id="title">DUM MAARO RUN</div>
+    <div id="bar"><div id="fill"></div></div>
+    <div id="studio">RAADHÈ STUDIO</div>
+  </div>
+  <script src="Build/WebGL.loader.js"></script>
+  <script>
+    var canvas = document.querySelector("#unity-canvas");
+    createUnityInstance(canvas, {
+      dataUrl: "Build/WebGL.data.unityweb",
+      frameworkUrl: "Build/WebGL.framework.js.unityweb",
+      codeUrl: "Build/WebGL.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "RAADHÈ",
+      productName: "Dum Maaro Run",
+      productVersion: "1.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+    }, function (p) {
+      document.querySelector("#fill").style.width = (100 * p) + "%";
+    }).then(function () {
+      document.querySelector("#loader").remove();
+      canvas.focus();
+    }).catch(function (m) { alert(m); });
+    canvas.addEventListener("pointerdown", function () { canvas.focus(); });
+  </script>
+</body>
+</html>
